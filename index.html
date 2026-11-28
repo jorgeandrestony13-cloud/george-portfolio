@@ -117,11 +117,13 @@ footer{display:flex;justify-content:space-between;padding:20px 4vw;color:#777;fo
 .project-art:has(video) {
     height: auto;
     aspect-ratio: auto;
+    overflow: hidden;
+    background: transparent;
 }
 
 .project-art video {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
     object-fit: contain;
 }
@@ -266,7 +268,18 @@ if('IntersectionObserver' in window){
  }),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
  revealTargets.forEach(el=>revealObserver.observe(el));
 }else revealTargets.forEach(el=>el.classList.add('is-visible'));
+document.querySelectorAll('.project-art video').forEach(video => {
+    video.addEventListener('loadedmetadata', () => {
+        const container = video.closest('.project-art');
 
+        if (container && video.videoWidth && video.videoHeight) {
+            container.style.aspectRatio =
+                `${video.videoWidth} / ${video.videoHeight}`;
+
+            container.style.height = 'auto';
+        }
+    });
+});
 </script>
 </body>
 </html>
