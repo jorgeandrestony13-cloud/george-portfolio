@@ -114,7 +114,12 @@ footer{display:flex;justify-content:space-between;padding:20px 4vw;color:#777;fo
 .service.reveal.is-visible{transform:translateY(0)}
 .service:before{transform:scaleX(.0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.reveal,.service:before{opacity:1;transform:none;filter:none;transition:none}}
-
+.project-art video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
 </style>
 </head>
 <body>
@@ -134,13 +139,89 @@ footer{display:flex;justify-content:space-between;padding:20px 4vw;color:#777;fo
     <button class="active" data-filter="all">ALL</button><button data-filter="reels">REELS</button><button data-filter="motion">MOTION GRAPHICS</button><button data-filter="video">VIDEOS</button>
   </div>
   <div class="grid">
-    <article class="project" data-category="video" style="--c1:#23404c;--c2:#090e14"><div class="project-art"></div><div class="project-info"><div><div class="project-type">FILM · EDITING</div></div><div class="arrow">↗</div></div></article>
-    <article class="project" data-category="motion" style="--c1:#8c7617;--c2:#22170a"><div class="project-art"></div><div class="project-info"><div><div class="project-type">2D · GRAPHICS · ANIMATION</div></div><div class="arrow">↗</div></div></article>
-    <article class="project" data-category="video" style="--c1:#163c70;--c2:#0b101b"><div class="project-art"></div><div class="project-info"><div><div class="project-type">VIDEOGRAPHY · COLOR</div></div><div class="arrow">↗</div></div></article>
-    <article class="project" data-category="video" style="--c1:#65433a;--c2:#1b1110"><div class="project-art"></div><div class="project-info"><div><div class="project-type">FILM · EDITING</div></div><div class="arrow">↗</div></div></article>
-    <article class="project" data-category="motion" style="--c1:#5d275a;--c2:#140b1a"><div class="project-art"></div><div class="project-info"><div><div class="project-type">DESIGN · ANIMATION</div></div><div class="arrow">↗</div></div></article>
-    <article class="project" data-category="video" style="--c1:#2c5142;--c2:#07120e"><div class="project-art"></div><div class="project-info"><div><div class="project-type">CREATIVE · PRODUCTION</div></div><div class="arrow">↗</div></div></article>
-    <article class="project" data-category="reels" style="--c1:#77716a;--c2:#151515"><div class="project-art"></div><div class="project-info"><div><div class="project-type">REELS · EDITING</div></div><div class="arrow">↗</div></div></article>
+<article class="project" data-category="reels">
+  <div class="project-art">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://pub-b92f407f5213439bab4af7dc416e3872.r2.dev/REELS/BRIAN%201.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="project-info">
+    <div><div class="project-type">REELS · EDITING</div></div>
+    <div class="arrow"></div>
+  </div>
+</article>
+
+<article class="project" data-category="video">
+  <div class="project-art">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://pub-b92f407f5213439bab4af7dc416e3872.r2.dev/VIDEOS/BRILLA%20comerciales%20TSB%201.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="project-info">
+    <div><div class="project-type">MOTION GRAPHICS · ANIMATION</div></div>
+    <div class="arrow"></div>
+  </div>
+</article>
+
+<article class="project" data-category="reels">
+  <div class="project-art">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://pub-b92f407f5213439bab4af7dc416e3872.r2.dev/REELS/EDEN%20REEL%20PULPO.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="project-info">
+    <div><div class="project-type">REELS · EDITING</div></div>
+    <div class="arrow"></div>
+  </div>
+</article>
+
+<article class="project" data-category="reels">
+  <div class="project-art">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://pub-b92f407f5213439bab4af7dc416e3872.r2.dev/REELS/FRISBY%20TOOLKIT%202.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="project-info">
+    <div><div class="project-type">REELS · EDITING</div></div>
+    <div class="arrow"></div>
+  </div>
+</article>
+
+<article class="project" data-category="video">
+  <div class="project-art">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://pub-b92f407f5213439bab4af7dc416e3872.r2.dev/VIDEOS/MOTO.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="project-info">
+    <div><div class="project-type">MOTION GRAPHICS · ANIMATION</div></div>
+    <div class="arrow"></div>
+  </div>
+</article>
+
+<article class="project" data-category="reels">
+  <div class="project-art">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://pub-b92f407f5213439bab4af7dc416e3872.r2.dev/REELS/PIERCING%201%20JUAN.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="project-info">
+    <div><div class="project-type">REELS · EDITING</div></div>
+    <div class="arrow"></div>
+  </div>
+</article>
+
+<article class="project" data-category="reels">
+  <div class="project-art">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://pub-b92f407f5213439bab4af7dc416e3872.r2.dev/REELS/UKUMARI%20SLIDE%207.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="project-info">
+    <div><div class="project-type">REELS · EDITING</div></div>
+    <div class="arrow"></div>
+  </div>
+</article>
   </div>
 </section>
 <section class="about" id="about">
