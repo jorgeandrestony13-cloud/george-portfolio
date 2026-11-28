@@ -344,12 +344,36 @@ function applyFilter(filter){
   distribute();
 }
 
-document.querySelectorAll('.filters button').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    applyFilter(btn.dataset.filter);
-  });
+document.querySelectorAll('.filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+
+        document.querySelectorAll('.filters button').forEach(button => {
+            button.classList.remove('active');
+        });
+
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        document.querySelectorAll('.project').forEach(project => {
+
+            const categories = project.dataset.category.split(' ');
+            const visible = filter === 'all' || categories.includes(filter);
+
+            project.classList.toggle('hidden', !visible);
+
+            const video = project.querySelector('video');
+
+            if (video) {
+                if (visible) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            }
+        });
+
+    });
 });
 
 // Repack when video metadata arrives, so portrait/landscape/square dimensions are known.
