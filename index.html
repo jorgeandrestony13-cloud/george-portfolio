@@ -58,8 +58,9 @@ section{padding:95px var(--page)}.section-head{display:flex;justify-content:spac
 const masonry=document.querySelector('#masonry');
 const columns=[...masonry.querySelectorAll('.masonry-column')];
 const projects=[...masonry.querySelectorAll('.project')].sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
-const MAX_PLAYING=3;
-const nearVideos=new Set();
+const MAX_PLAYING_DESKTOP=8;
+const MAX_PLAYING_MOBILE=4;
+const nearVideos=new Map();
 function getVisibleProjects(){return projects.filter(p=>!p.classList.contains('hidden'))}
 function distribute(){
   if(window.innerWidth<=700){columns.forEach(c=>c.innerHTML='');projects.forEach(p=>masonry.appendChild(p));return;}
@@ -84,31 +85,39 @@ function unloadVideo(video){
   const source=video.querySelector('source');
   if(source&&source.src&&source.dataset.src){video.pause();source.removeAttribute('src');video.load();}
 }
-function distanceFromViewport(video){
-  const r=video.getBoundingClientRect(),vh=window.innerHeight;
-  if(r.bottom<0)return -r.bottom;
-  if(r.top>vh)return r.top-vh;
-  return 0;
+function playbackScore(video,ratio){
+  const r=video.getBoundingClientRect();
+  const vh=window.innerHeight, vw=window.innerWidth;
+  const videoCenterY=r.top+r.height/2;
+  const videoCenterX=r.left+r.width/2;
+  const screenCenterY=vh/2, screenCenterX=vw/2;
+  const distance=Math.hypot((videoCenterY-screenCenterY)/vh,(videoCenterX-screenCenterX)/vw);
+  // Actual visible area is the primary priority; closeness to screen center breaks ties.
+  return ratio*1000-distance*180;
 }
 function updatePlayback(){
-  const candidates=[...nearVideos].filter(v=>{
+  const candidates=[...nearVideos.entries()].filter(([v,ratio])=>{
     const p=v.closest('.project');
-    return p&&!p.classList.contains('hidden')&&v.querySelector('source')?.src;
-  }).sort((a,b)=>distanceFromViewport(a)-distanceFromViewport(b));
-  const chosen=new Set(candidates.slice(0,MAX_PLAYING));
+    return ratio>0&&p&&!p.classList.contains('hidden')&&v.querySelector('source')?.src;
+  }).sort((a,b)=>playbackScore(b[0],b[1])-playbackScore(a[0],a[1]));
+  const max=window.innerWidth<=700?MAX_PLAYING_MOBILE:MAX_PLAYING_DESKTOP;
+  const chosen=new Set(candidates.slice(0,max).map(([v])=>v));
   projects.forEach(p=>{const v=p.querySelector('video');if(!v)return;if(chosen.has(v))v.play().catch(()=>{});else v.pause();});
 }
 const loadObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     const video=entry.target;
     if(entry.isIntersecting)loadVideo(video);
-    else if(entry.boundingClientRect.top>window.innerHeight*2.5||entry.boundingClientRect.bottom< -window.innerHeight*2.5)unloadVideo(video);
+    else if(entry.boundingClientRect.top>window.innerHeight*3||entry.boundingClientRect.bottom< -window.innerHeight*3)unloadVideo(video);
   });
-},{rootMargin:'1000px 0px',threshold:0});
+},{rootMargin:'1200px 0px',threshold:0});
 const playbackObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{if(entry.isIntersecting)nearVideos.add(entry.target);else nearVideos.delete(entry.target);});
+  entries.forEach(entry=>{
+    if(entry.isIntersecting)nearVideos.set(entry.target,entry.intersectionRatio);
+    else nearVideos.delete(entry.target);
+  });
   updatePlayback();
-},{rootMargin:'120px 0px',threshold:0.05});
+},{rootMargin:'0px',threshold:[0,0.05,0.1,0.2,0.35,0.5,0.65,0.8,1]});
 function applyFilter(filter){
   projects.forEach(p=>{
     const visible=filter==='all'||p.dataset.category.split(' ').includes(filter);
