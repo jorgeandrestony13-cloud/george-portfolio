@@ -17,6 +17,37 @@ section{padding:95px var(--page)}.section-head{display:flex;justify-content:spac
 @media(max-width:900px){.masonry{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){:root{--page:5vw;--gap:12px}nav{padding:17px 5vw}.navlinks{gap:4px}.navlinks a{padding:8px 7px;font-size:10px}.brand{font-size:12px}.hero{padding:0 5vw 16vw}.hero-content{left:5vw;bottom:17vh;width:90vw;max-width:none}.hero h1{font-size:clamp(66px,17vw,130px)}.hero-sub{gap:12px;font-size:11px}.scroll{right:5vw;bottom:8vw}section{padding:65px 5vw}.masonry{display:block}.masonry-column{display:contents}.project{margin-bottom:12px}.about{grid-template-columns:1fr;gap:25px}.contact{padding:75px 5vw 45px}footer{padding:18px 5vw}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-content .kicker,.hero h1,.hero-sub .statement,.hero-sub span:last-child,.scroll,.reveal{opacity:1;transform:none;filter:none}}
+
+/* Soft orange expand affordance — 65% opacity with diffused glow */
+.project-expand{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border:1px solid #ff6a1a99;border-radius:50%;display:grid;place-items:center;background:#08080899;color:#ff6a1ab3;opacity:0;transform:translateY(-4px) scale(.94);transition:opacity .25s ease,transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;box-shadow:0 0 12px #ff6a1a22}
+.project-expand:before{content:"";position:absolute;inset:-3px;border-radius:inherit;background:#ff6a1a55;filter:blur(9px);opacity:.45;z-index:-1;transition:opacity .25s ease,filter .25s ease}
+.project:hover .project-expand,.project:focus-within .project-expand{opacity:1;transform:translateY(0) scale(1)}
+.project:hover .project-expand{background:#ff6a1a66;color:#ffb17db3;border-color:#ff6a1a99;box-shadow:0 0 16px #ff6a1a44,0 0 28px #ff6a1a22}
+.project:hover .project-expand:before{opacity:.7;filter:blur(12px)}
+.project-expand svg{width:17px;height:17px;display:block}
+.project{cursor:pointer}
+/* Cinematic video modal */
+.video-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:4vw;background:#050505b8;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.video-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+.video-modal-inner{position:relative;width:min(92vw,1500px);height:min(88vh,850px);display:flex;align-items:center;justify-content:center;transform:scale(.975);transition:transform .32s cubic-bezier(.2,.75,.25,1)}
+.video-modal.open .video-modal-inner{transform:scale(1)}
+.video-modal-inner video{max-width:100%;max-height:calc(100% - 64px);width:auto;height:auto;object-fit:contain;background:#000;box-shadow:0 25px 90px #000a}
+/* Soft close button: translucent orange, softened outline and halo */
+.video-modal-close{position:absolute;top:0;right:0;width:42px;height:42px;border:1px solid #ff6a1a99;border-radius:50%;background:#08080866;color:#ff6a1ab3;font-size:25px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 12px #ff6a1a22}
+.video-modal-close:before{content:"";position:absolute;inset:-3px;border-radius:inherit;background:#ff6a1a55;filter:blur(10px);opacity:.45;z-index:-1;transition:opacity .2s,filter .2s}
+.video-modal-close:hover{background:#ff6a1a66;color:#ffb17db3;border-color:#ff6a1a99;transform:rotate(90deg);box-shadow:0 0 16px #ff6a1a44,0 0 28px #ff6a1a22}
+.video-modal-close:hover:before{opacity:.7;filter:blur(13px)}
+.video-controls{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1000px);display:flex;align-items:center;gap:13px;padding:12px 15px;background:#111c;border:1px solid #ffffff15;border-radius:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#eee;font-size:12px}
+.video-control-button{background:none;border:0;color:#fff;cursor:pointer;padding:4px;display:grid;place-items:center;font-size:17px}
+.video-control-button svg{width:19px;height:19px}
+.video-time{white-space:nowrap;font-variant-numeric:tabular-nums;color:#ddd;font-size:11px}
+.video-progress{flex:1;height:4px;border-radius:999px;background:#ffffff35;position:relative;cursor:pointer;overflow:visible;touch-action:none}
+.video-progress-fill{height:100%;width:0;background:var(--accent);border-radius:999px;position:relative}
+.video-progress-fill:after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #ff6a1a88;opacity:0;transition:opacity .15s}
+.video-progress:hover .video-progress-fill:after{opacity:1}
+.video-volume{width:90px;accent-color:var(--accent);cursor:pointer}
+@media(max-width:700px){.video-modal{padding:4vw}.video-modal-inner{width:100%;height:88vh}.video-modal-inner video{max-width:100%;max-height:calc(100% - 70px)}.video-controls{gap:8px;padding:10px 9px}.video-time{font-size:10px}.video-volume{width:58px}.video-modal-close{width:38px;height:38px}}
+
 </style>
 </head>
 <body>
@@ -54,6 +85,25 @@ section{padding:95px var(--page)}.section-head{display:flex;justify-content:spac
 <section class="about" id="about"><div><div class="kicker">A little about me</div><div class="about-copy">I’m a multimedia creator exploring the intersection of <em>filmmaking, design and motion</em> to build memorable visual experiences.</div></div><div class="about-side">From commercial videos and social content to motion graphics and photography, I bring ideas to life through image, rhythm and detail.<br><br>Based in Colombia · Available for creative projects.</div></section>
 <section class="services" id="services"><div class="kicker">What I do</div><h2 class="section-title">Creative services</h2><div class="service-list"><div class="service"><h3>Videography</h3><span>01</span></div><div class="service"><h3>Motion Graphics</h3><span>02</span></div><div class="service"><h3>Photography</h3><span>03</span></div><div class="service"><h3>Editing & Post</h3><span>04</span></div></div></section>
 <section class="contact" id="contact"><div class="kicker">Let's work together</div><h2>HAVE A<br>PROJECT<span>?</span></h2><div class="contact-bottom"><p>Have an idea, a brand or a story to tell?<br>Let’s create something memorable.</p><div class="contact-links"><a href="mailto:hello@example.com">EMAIL ↗</a><a href="#" target="_blank">INSTAGRAM ↗</a><a href="#" target="_blank">WHATSAPP ↗</a></div></div></section><footer><span>GEORGE — PORTFOLIO</span><span>© 2026</span><span>MADE WITH INTENTION</span></footer>
+
+<div class="video-modal" id="videoModal" aria-hidden="true">
+  <div class="video-modal-inner" id="videoModalInner">
+    <button class="video-modal-close" id="videoModalClose" aria-label="Cerrar video">×</button>
+    <div class="video-controls" id="videoControls">
+      <button class="video-control-button" id="videoPlayPause" aria-label="Pausar video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+      <span class="video-time" id="videoCurrentTime">0:00</span>
+      <div class="video-progress" id="videoProgress" role="slider" aria-label="Progreso del video" tabindex="0"><div class="video-progress-fill" id="videoProgressFill"></div></div>
+      <span class="video-time" id="videoDuration">0:00</span>
+      <button class="video-control-button" id="videoMute" aria-label="Silenciar/activar sonido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg>
+      </button>
+      <input class="video-volume" id="videoVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
+    </div>
+  </div>
+</div>
+
 <script>
 const masonry=document.querySelector('#masonry');
 const columns=[...masonry.querySelectorAll('.masonry-column')];
@@ -136,6 +186,111 @@ applyFilter('all');
 const revealTargets=[...document.querySelectorAll('#about .kicker,#about .about-copy,#about .about-side,.services .kicker,.services .section-title,.services .service,.contact .kicker,.contact h2,.contact-bottom p,.contact-links')];
 revealTargets.forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--reveal-delay',`${(i%3)*90}ms`)});
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});revealTargets.forEach(el=>observer.observe(el))}else revealTargets.forEach(el=>el.classList.add('is-visible'));
+
+// Cinematic click-to-expand player: move the original video into the modal (no duplicate download).
+const videoModal=document.getElementById('videoModal');
+const videoModalInner=document.getElementById('videoModalInner');
+const modalClose=document.getElementById('videoModalClose');
+const modalPlayPause=document.getElementById('videoPlayPause');
+const modalCurrent=document.getElementById('videoCurrentTime');
+const modalDuration=document.getElementById('videoDuration');
+const modalProgress=document.getElementById('videoProgress');
+const modalProgressFill=document.getElementById('videoProgressFill');
+const modalMute=document.getElementById('videoMute');
+const modalVolume=document.getElementById('videoVolume');
+let activeModalVideo=null, videoPlaceholder=null, activeProject=null, wasPlayingBeforeModal=false;
+function formatVideoTime(seconds){
+  if(!Number.isFinite(seconds)||seconds<0)return '0:00';
+  const total=Math.floor(seconds), mins=Math.floor(total/60), secs=total%60;
+  return mins+':'+String(secs).padStart(2,'0');
+}
+function updateModalControls(){
+  if(!activeModalVideo)return;
+  const v=activeModalVideo;
+  modalCurrent.textContent=formatVideoTime(v.currentTime);
+  modalDuration.textContent=formatVideoTime(v.duration);
+  modalProgressFill.style.width=(v.duration?Math.min(100,(v.currentTime/v.duration)*100):0)+'%';
+  modalPlayPause.innerHTML=v.paused
+    ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg>';
+  modalPlayPause.setAttribute('aria-label',v.paused?'Reproducir video':'Pausar video');
+  modalMute.innerHTML=v.muted||v.volume===0
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg>';
+}
+function openVideoModal(project){
+  const video=project.querySelector('video');
+  if(!video)return;
+  if(!video.querySelector('source')?.src)loadVideo(video);
+  activeModalVideo=video;activeProject=project;wasPlayingBeforeModal=!video.paused;
+  video.pause();
+  nearVideos.delete(video);
+  playbackObserver.unobserve(video);
+  videoPlaceholder=document.createComment('video return position');
+  video.parentNode.insertBefore(videoPlaceholder,video);
+  videoModalInner.insertBefore(video,videoModalInner.querySelector('.video-controls'));
+  video.muted=false;video.loop=false;video.controls=false;video.playsInline=true;
+  video.style.width='100%';video.style.height='100%';
+  video.style.maxWidth='100%';video.style.maxHeight='calc(100% - 64px)';
+  video.style.objectFit='contain';
+  videoModal.classList.add('open');videoModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  projects.forEach(p=>{const other=p.querySelector('video');if(other&&other!==video)other.pause();});
+  modalVolume.value=String(video.volume);
+  updateModalControls();
+  video.play().catch(()=>{});
+  video.addEventListener('timeupdate',updateModalControls);
+  video.addEventListener('durationchange',updateModalControls);
+  video.addEventListener('play',updateModalControls);
+  video.addEventListener('pause',updateModalControls);
+}
+function closeVideoModal(){
+  if(!activeModalVideo)return;
+  const video=activeModalVideo;
+  video.pause();
+  video.removeEventListener('timeupdate',updateModalControls);
+  video.removeEventListener('durationchange',updateModalControls);
+  video.removeEventListener('play',updateModalControls);
+  video.removeEventListener('pause',updateModalControls);
+  video.muted=true;video.loop=true;video.controls=false;
+  video.removeAttribute('style');
+  if(videoPlaceholder&&videoPlaceholder.parentNode){videoPlaceholder.parentNode.insertBefore(video,videoPlaceholder);videoPlaceholder.remove();}
+  videoPlaceholder=null;
+  videoModal.classList.remove('open');videoModal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  activeModalVideo=null;activeProject=null;
+  playbackObserver.observe(video);
+  updatePlayback();
+}
+projects.forEach(project=>{
+  const icon=document.createElement('button');
+  icon.className='project-expand';
+  icon.type='button';
+  icon.setAttribute('aria-label','Ampliar video');
+  icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+  project.querySelector('.project-art').appendChild(icon);
+  project.addEventListener('click',()=>openVideoModal(project));
+});
+modalClose.addEventListener('click',closeVideoModal);
+videoModal.addEventListener('click',e=>{if(e.target===videoModal)closeVideoModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&videoModal.classList.contains('open'))closeVideoModal();});
+modalPlayPause.addEventListener('click',()=>{if(!activeModalVideo)return;activeModalVideo.paused?activeModalVideo.play().catch(()=>{}):activeModalVideo.pause();});
+modalMute.addEventListener('click',()=>{if(!activeModalVideo)return;activeModalVideo.muted=!activeModalVideo.muted;if(activeModalVideo.muted)modalVolume.value='0';else if(Number(modalVolume.value)===0)modalVolume.value='1';updateModalControls();});
+modalVolume.addEventListener('input',()=>{if(!activeModalVideo)return;activeModalVideo.volume=Number(modalVolume.value);activeModalVideo.muted=activeModalVideo.volume===0;updateModalControls();});
+function seekVideoAt(clientX){
+  if(!activeModalVideo||!activeModalVideo.duration)return;
+  const rect=modalProgress.getBoundingClientRect();
+  const ratio=Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));
+  activeModalVideo.currentTime=ratio*activeModalVideo.duration;
+}
+modalProgress.addEventListener('click',e=>seekVideoAt(e.clientX));
+modalProgress.addEventListener('keydown',e=>{if(!activeModalVideo||!activeModalVideo.duration)return;if(e.key==='ArrowRight')activeModalVideo.currentTime=Math.min(activeModalVideo.duration,activeModalVideo.currentTime+5);if(e.key==='ArrowLeft')activeModalVideo.currentTime=Math.max(0,activeModalVideo.currentTime-5);});
+let seeking=false;
+modalProgress.addEventListener('pointerdown',e=>{seeking=true;modalProgress.setPointerCapture(e.pointerId);seekVideoAt(e.clientX);});
+modalProgress.addEventListener('pointermove',e=>{if(seeking)seekVideoAt(e.clientX);});
+modalProgress.addEventListener('pointerup',()=>seeking=false);
+modalProgress.addEventListener('pointercancel',()=>seeking=false);
+
 </script>
 </body>
 </html>
