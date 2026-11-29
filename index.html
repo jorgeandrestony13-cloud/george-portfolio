@@ -58,10 +58,10 @@ section{padding:95px var(--page)}.section-head{display:flex;justify-content:spac
 const masonry=document.querySelector('#masonry');
 const columns=[...masonry.querySelectorAll('.masonry-column')];
 const projects=[...masonry.querySelectorAll('.project')].sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
-const originalParent=masonry;
+const MAX_PLAYING=3;
+const nearVideos=new Set();
 function getVisibleProjects(){return projects.filter(p=>!p.classList.contains('hidden'))}
 function distribute(){
-  // Mobile: preserve natural chronological order, one card per row.
   if(window.innerWidth<=700){columns.forEach(c=>c.innerHTML='');projects.forEach(p=>masonry.appendChild(p));return;}
   columns.forEach(c=>c.innerHTML='');
   const visible=getVisibleProjects();
@@ -69,7 +69,6 @@ function distribute(){
   visible.forEach(project=>{
     const video=project.querySelector('video');
     let ratio=video&&video.videoWidth&&video.videoHeight?video.videoWidth/video.videoHeight:1;
-    // Estimate card height from its intrinsic aspect ratio at column width.
     const width=columns[0].getBoundingClientRect().width||300;
     const estimated=width/ratio+12;
     let index=heights.indexOf(Math.min(...heights));
@@ -77,48 +76,53 @@ function distribute(){
     heights[index]+=estimated;
   });
 }
+function loadVideo(video){
+  const source=video.querySelector('source');
+  if(source&&!source.src&&source.dataset.src){source.src=source.dataset.src;video.load();}
+}
+function unloadVideo(video){
+  const source=video.querySelector('source');
+  if(source&&source.src&&source.dataset.src){video.pause();source.removeAttribute('src');video.load();}
+}
+function distanceFromViewport(video){
+  const r=video.getBoundingClientRect(),vh=window.innerHeight;
+  if(r.bottom<0)return -r.bottom;
+  if(r.top>vh)return r.top-vh;
+  return 0;
+}
+function updatePlayback(){
+  const candidates=[...nearVideos].filter(v=>{
+    const p=v.closest('.project');
+    return p&&!p.classList.contains('hidden')&&v.querySelector('source')?.src;
+  }).sort((a,b)=>distanceFromViewport(a)-distanceFromViewport(b));
+  const chosen=new Set(candidates.slice(0,MAX_PLAYING));
+  projects.forEach(p=>{const v=p.querySelector('video');if(!v)return;if(chosen.has(v))v.play().catch(()=>{});else v.pause();});
+}
+const loadObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    const video=entry.target;
+    if(entry.isIntersecting)loadVideo(video);
+    else if(entry.boundingClientRect.top>window.innerHeight*2.5||entry.boundingClientRect.bottom< -window.innerHeight*2.5)unloadVideo(video);
+  });
+},{rootMargin:'1000px 0px',threshold:0});
+const playbackObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)nearVideos.add(entry.target);else nearVideos.delete(entry.target);});
+  updatePlayback();
+},{rootMargin:'120px 0px',threshold:0.05});
 function applyFilter(filter){
   projects.forEach(p=>{
     const visible=filter==='all'||p.dataset.category.split(' ').includes(filter);
     p.classList.toggle('hidden',!visible);
     const video=p.querySelector('video');
-    if(video && !visible) video.pause();
+    if(video&&!visible){video.pause();nearVideos.delete(video);}
   });
   distribute();
-  // Re-evaluate cards after filters/layout changes.
-  projects.forEach(p=>{
-    const video=p.querySelector('video');
-    if(video && !p.classList.contains('hidden')) videoObserver.observe(video);
-  });
+  projects.forEach(p=>{const video=p.querySelector('video');if(video&&!p.classList.contains('hidden')){loadObserver.observe(video);playbackObserver.observe(video);}});
+  updatePlayback();
 }
-const videoObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    const video=entry.target;
-    const project=video.closest('.project');
-    if(!project || project.classList.contains('hidden')) return;
-    const source=video.querySelector('source');
-    if(entry.isIntersecting){
-      // Load only when the video is near the viewport.
-      if(source && !source.src && source.dataset.src){
-        source.src=source.dataset.src;
-        video.load();
-      }
-      video.play().catch(()=>{});
-    }else{
-      video.pause();
-    }
-  });
-},{rootMargin:'600px 0px',threshold:0.05});
-projects.forEach(p=>{
-  const v=p.querySelector('video');
-  videoObserver.observe(v);
-  v.addEventListener('loadedmetadata',()=>distribute());
-});
-document.querySelectorAll('.filters button').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');applyFilter(btn.dataset.filter);
-}));
-let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(distribute,120)});
+projects.forEach(p=>{const v=p.querySelector('video');loadObserver.observe(v);playbackObserver.observe(v);v.addEventListener('loadedmetadata',()=>distribute());});
+document.querySelectorAll('.filters button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilter(btn.dataset.filter);}));
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{distribute();updatePlayback();},120);});
 applyFilter('all');
 const revealTargets=[...document.querySelectorAll('#about .kicker,#about .about-copy,#about .about-side,.services .kicker,.services .section-title,.services .service,.contact .kicker,.contact h2,.contact-bottom p,.contact-links')];
 revealTargets.forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--reveal-delay',`${(i%3)*90}ms`)});
